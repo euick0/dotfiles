@@ -1,4 +1,4 @@
-# match nvim/tmux/ghostty (catppuccin macchiato)
+# match nvim/tmux/ghostty (catppuccin mocha)
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
@@ -28,7 +28,7 @@ $cmd_duration\
 $line_break\
 $character"""
 
-palette = "catppuccin_macchiato"
+palette = "catppuccin_mocha"
 
 [os]
 disabled = false

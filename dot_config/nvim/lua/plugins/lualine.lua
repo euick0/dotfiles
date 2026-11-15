@@ -2,7 +2,7 @@
 return {
 	"nvim-lualine/lualine.nvim",
 	opts = function(_, opts)
-		opts.options.theme = "catppuccin-macchiato"
+		opts.options.theme = "catppuccin-mocha"
 		opts.options.section_separators = { left = "\u{e0b4}", right = "\u{e0b6}" }
 		opts.options.component_separators = { left = "\u{e0b5}", right = "\u{e0b7}" }
 

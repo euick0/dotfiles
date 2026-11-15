@@ -5,15 +5,17 @@ return {
       prolog_lsp = {
         cmd = {
           "swipl",
-          "-g", "use_module(library(lsp_server))",
-          -- lsp_server 3.18.1 calls lsp_utils:predicate_help/3, which is commented
-          -- out upstream, so every completion request throws. Declaring it (no
-          -- clauses) makes the call fail and the server falls back to plain args.
-          "-g", "dynamic(lsp_utils:predicate_help/3)",
+          -- lsp_server plus fixes for its bugs (see the file)
+          "-g", "consult('" .. vim.fn.stdpath("config") .. "/prolog/lsp_live.pl')",
           "-g", "lsp_server:main",
           "-t", "halt",
           "--", "stdio",
         },
+        on_init = function(client)
+          -- Send the whole buffer on each change: lsp_server's incremental edit
+          -- tracking starts from the file on disk, so it breaks on unsaved files
+          client.server_capabilities.textDocumentSync.change = vim.lsp.protocol.TextDocumentSyncKind.Full
+        end,
         filetypes = { "prolog" },
         root_markers = { "pack.pl", ".git" },
       },

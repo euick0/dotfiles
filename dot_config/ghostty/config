@@ -1,0 +1,16 @@
+# match tmux/catppuccin
+theme = Catppuccin Mocha
+
+# no padding around terminal content
+window-padding-x = 0
+window-padding-y = 0
+window-padding-balance = false
+
+# fill the leftover sub-row gap with the edge cells' color so it blends in
+window-padding-color = extend
+
+# no frame: hides the title bar and gives squared corners (works well under aerospace)
+window-decoration = none
+
+# zen-browser-style frosted glass: deep indigo tint over a heavy blur
+# (opacity changes need a full Ghostty restart on macOS, not just a config reload)
