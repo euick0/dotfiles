@@ -44,9 +44,12 @@ local function run_python()
     -- Prefer Homebrew's Python: macOS's /usr/bin/python3 is 3.9, which has
     -- plain tracebacks without colors or ~~~^^^ markers under the failing code
     local python = vim.fn.executable("/opt/homebrew/bin/python3") == 1 and "/opt/homebrew/bin/python3" or "python3"
-    -- pyrun.py runs the file and, on a crash, also lists the variables at the error
-    local pyrun = vim.fn.shellescape(vim.fn.stdpath("config") .. "/scripts/pyrun.py")
-    vim.fn.chansend(job, "clear; " .. python .. " " .. pyrun .. " " .. file .. "\n")
+    -- But a project's own .venv wins, since that's where its packages are installed
+    local venv = vim.fs.find(".venv", { path = vim.fs.dirname(vim.api.nvim_buf_get_name(0)), upward = true, type = "directory" })[1]
+    if venv and vim.fn.executable(venv .. "/bin/python") == 1 then
+      python = vim.fn.shellescape(venv .. "/bin/python")
+    end
+    vim.fn.chansend(job, "clear; " .. python .. " " .. file .. "\n")
   end
   -- A brand-new shell needs a moment to start before it can receive input
   if created then
