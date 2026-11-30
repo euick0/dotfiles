@@ -18,3 +18,5 @@ fi
 eval "$(zoxide init zsh --cmd cd)"
 
 alias claude-max='CLAUDE_CONFIG_DIR=~/.claude-max claude'
+
+export PATH="$HOME/.local/bin:$PATH"
