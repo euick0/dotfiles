@@ -20,9 +20,15 @@ vim.api.nvim_create_autocmd({ "InsertLeave", "TextChanged" }, {
       and vim.bo[buf].modified
       and vim.api.nvim_buf_get_name(buf) ~= ""
     then
+      -- Skip format-on-save for autosaves: otherwise ruff reformats the
+      -- buffer after every edit (x, dd, leaving insert...), so code jumps
+      -- around under the cursor. A manual :w still formats.
+      local prev = vim.b[buf].autoformat
+      vim.b[buf].autoformat = false
       vim.api.nvim_buf_call(buf, function()
         vim.cmd("silent! update")
       end)
+      vim.b[buf].autoformat = prev
     end
   end,
 })
